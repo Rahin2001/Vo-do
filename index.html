@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vo-do — Stream Everything</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+/* ────────── RESET & ROOT ────────── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --black:#06060a;
+  --deep:#0c0c12;
+  --surface:#111118;
+  --card:#18181f;
+  --hover:#202028;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.12);
+  --accent:#e63946;
+  --accent2:#ff6b35;
+  --gold:#f4a423;
+  --teal:#00d4aa;
+  --purple:#7c3aed;
+  --blue:#2563eb;
+  --text:#f0f0f5;
+  --muted:#888899;
+  --dim:#444455;
+  --r:12px;--rl:18px;--rxl:24px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--black);color:var(--text);overflow-x:hidden;min-height:100vh}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:var(--deep)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:4px}
+a{text-decoration:none;color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* ────────── ANIMATIONS ────────── */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInLeft{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fadeInRight{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.85)}to{opacity:1;transform:scale(1)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+@keyframes pulseglow{0%,100%{box-shadow:0 0 10px rgba(230,57,70,.5)}50%{box-shadow:0 0 25px rgba(230,57,70,.9),0 0 50px rgba(230,57,70,.4)}}
+@keyframes slideUp{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes shimmer{0%{background-position:-1000px 0}100%{background-position:1000px 0}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes rotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes borderGlow{0%,100%{border-color:rgba(230,57,70,.3)}50%{border-color:rgba(230,57,70,.8)}}
+@keyframes countUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes waveBar{0%,100%{height:8px}50%{height:22px}}
+@keyframes ripple{0%{transform:scale(0);opacity:1}100%{transform:scale(4);opacity:0}}
+@keyframes spotlightMove{0%{background-position:20% 50%}50%{background-position:80% 50%}100%{background-position:20% 50%}}
+@keyframes particleFly{0%{transform:translateY(0) translateX(0) scale(1);opacity:.8}100%{transform:translateY(-120px) translateX(var(--tx,20px)) scale(0);opacity:0}}
+@keyframes cardEntrance{from{opacity:0;transform:translateY(40px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes navGlow{0%,100%{opacity:.6}50%{opacity:1}}
+
+/* ────────── NAV ────────── */
+nav{
+  position:sticky;top:0;z-index:200;
+  display:flex;align-items:center;gap:1.5rem;
+  padding:0 2.5rem;height:70px;
+  background:rgba(6,6,10,.92);
+  backdrop-filter:blur(24px) saturate(180%);
+  border-bottom:1px solid var(--border);
+  animation:fadeIn .6s ease forwards;
+}
+nav::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(230,57,70,.5),rgba(255,107,53,.5),transparent);
+  animation:navGlow 3s ease infinite;
+}
+.logo{
+  font-family:'Bebas Neue',sans-serif;font-size:2.4rem;letter-spacing:3px;
+  background:linear-gradient(135deg,#e63946 0%,#ff6b35 50%,#f4a423 100%);
+  background-size:200% 200%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:gradientShift 4s ease infinite;
+  flex-shrink:0;cursor:pointer;
+}
+.logo sup{font-size:.9rem;-webkit-text-fill-color:rgba(244,164,35,.8);vertical-align:super}
+.nav-links{display:flex;list-style:none;gap:.1rem;flex:1}
+.nav-links a{
+  display:block;padding:.45rem .95rem;color:var(--muted);font-size:.88rem;font-weight:500;
+  border-radius:8px;transition:color .25s,background .25s;white-space:nowrap;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:rgba(255,255,255,.06)}
+.nav-links a.active{color:var(--accent)}
+.nav-right{display:flex;align-items:center;gap:.9rem;margin-left:auto}
+.search-wrap{
+  display:flex;align-items:center;gap:.5rem;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:50px;padding:.42rem 1.1rem;width:220px;
+  transition:border-color .3s,width .4s,box-shadow .3s;
+}
+.search-wrap:focus-within{border-color:rgba(230,57,70,.5);width:260px;box-shadow:0 0 0 3px rgba(230,57,70,.1)}
+.search-wrap input{background:none;border:none;outline:none;color:var(--text);font-family:inherit;font-size:.84rem;width:100%}
+.search-wrap input::placeholder{color:var(--dim)}
+.search-icon{color:var(--muted);font-size:1rem;flex-shrink:0}
+.btn-sub{
+  display:inline-block;padding:.5rem 1.5rem;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;border-radius:50px;font-size:.84rem;font-weight:700;letter-spacing:.5px;
+  transition:transform .2s,box-shadow .2s;white-space:nowrap;
+  box-shadow:0 4px 15px rgba(230,57,70,.3);
+}
+.btn-sub:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 8px 25px rgba(230,57,70,.5)}
+.avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--purple),var(--accent));
+  display:flex;align-items:center;justify-content:center;
+  font-size:.78rem;font-weight:700;color:#fff;cursor:pointer;
+  border:2px solid rgba(124,58,237,.4);
+  transition:transform .2s,border-color .2s;
+  overflow:hidden;
+}
+.avatar:hover{transform:scale(1.1);border-color:var(--purple)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+
+/* ────────── TICKER ────────── */
+.ticker{
+  background:linear-gradient(90deg,#0d0010,#110015,#0d0010);
+  border-bottom:1px solid rgba(230,57,70,.2);
+  overflow:hidden;height:34px;display:flex;align-items:center;
+  position:relative;
+}
+.ticker::before,.ticker::after{
+  content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none;
+}
+.ticker::before{left:0;background:linear-gradient(90deg,#0d0010,transparent)}
+.ticker::after{right:0;background:linear-gradient(-90deg,#0d0010,transparent)}
+.ticker-label{
+  flex-shrink:0;padding:0 1.2rem;font-size:.7rem;font-weight:700;letter-spacing:2px;
+  color:#fff;background:var(--accent);height:100%;display:flex;align-items:center;
+  text-transform:uppercase;
+}
+.ticker-track{display:flex;animation:ticker 28s linear infinite;width:max-content}
+.ticker-item{
+  white-space:nowrap;padding:0 2rem;font-size:.75rem;color:var(--muted);
+  display:flex;align-items:center;gap:.6rem;
+}
+.ticker-item span{color:var(--text);font-weight:500}
+.ticker-dot{width:4px;height:4px;border-radius:50%;background:var(--accent);flex-shrink:0}
+
+/* ────────── HERO ────────── */
+.hero{
+  position:relative;height:92vh;min-height:620px;
+  overflow:hidden;display:flex;align-items:flex-end;
+}
+.hero-media{position:absolute;inset:0;overflow:hidden}
+.hero-media img{
+  width:100%;height:100%;object-fit:cover;
+  animation:heroZoom 8s ease-out forwards;
+  transform-origin:center center;
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(0deg,rgba(6,6,10,1) 0%,rgba(6,6,10,.8) 25%,rgba(6,6,10,.3) 55%,rgba(6,6,10,.15) 100%),
+    linear-gradient(90deg,rgba(6,6,10,.95) 0%,rgba(6,6,10,.5) 40%,transparent 70%);
+}
+.hero-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.particle{
+  position:absolute;bottom:20%;width:4px;height:4px;border-radius:50%;
+  background:var(--accent);opacity:0;
+  animation:particleFly 3s ease-in infinite;
+}
+.particle:nth-child(1){left:10%;animation-delay:0s;--tx:30px}
+.particle:nth-child(2){left:20%;animation-delay:.5s;background:var(--gold);--tx:-20px}
+.particle:nth-child(3){left:35%;animation-delay:1s;--tx:15px}
+.particle:nth-child(4){left:48%;animation-delay:1.5s;background:var(--accent2);--tx:-30px}
+.particle:nth-child(5){left:60%;animation-delay:.8s;--tx:25px}
+.particle:nth-child(6){left:72%;animation-delay:.3s;background:var(--purple);--tx:-15px}
+.hero-content{
+  position:relative;z-index:3;padding:0 3rem 5rem;max-width:620px;
+  animation:fadeInUp .9s .2s ease both;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;margin-bottom:1.2rem;
+  background:rgba(230,57,70,.12);border:1px solid rgba(230,57,70,.35);
+  color:var(--accent);font-size:.72rem;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;padding:.35rem 1rem;border-radius:50px;
+  animation:borderGlow 2s ease infinite;
+}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 1.5s infinite}
+.hero-title{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(3.8rem,9vw,7rem);
+  letter-spacing:2px;line-height:.92;margin-bottom:1rem;
+  text-shadow:0 4px 40px rgba(0,0,0,.9);
+}
+.hero-title em{
+  font-family:'Playfair Display',serif;font-style:italic;
+  background:linear-gradient(135deg,#e63946,#ff6b35);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;margin-bottom:1rem}
+.hero-rating{display:flex;align-items:center;gap:.35rem;color:var(--gold);font-size:.9rem;font-weight:700}
+.hero-genre{display:flex;gap:.5rem;flex-wrap:wrap}
+.gtag{
+  background:rgba(255,255,255,.08);border:1px solid var(--border);
+  color:var(--muted);font-size:.73rem;padding:.25rem .7rem;border-radius:50px;
+}
+.hero-desc{color:rgba(240,240,245,.75);font-size:.95rem;line-height:1.65;margin-bottom:2rem;max-width:480px}
+.hero-actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.btn-play{
+  display:inline-flex;align-items:center;gap:.7rem;padding:.9rem 2.2rem;
+  background:var(--accent);color:#fff;border-radius:50px;font-size:1rem;font-weight:700;
+  transition:transform .2s,box-shadow .3s;box-shadow:0 6px 20px rgba(230,57,70,.4);
+  position:relative;overflow:hidden;
+}
+.btn-play::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.15),transparent);
+  border-radius:50px;
+}
+.btn-play:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 35px rgba(230,57,70,.6)}
+.btn-play:active{transform:scale(.98)}
+.play-ripple{
+  position:absolute;width:10px;height:10px;border-radius:50%;
+  background:rgba(255,255,255,.4);
+  animation:ripple .6s ease-out forwards;
+  pointer-events:none;
+}
+.play-ico{
+  width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2);
+  display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0;
+}
+.btn-more{
+  display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.8rem;
+  background:rgba(255,255,255,.08);border:1px solid var(--border2);color:var(--text);
+  border-radius:50px;font-size:.92rem;font-weight:500;
+  transition:background .25s,transform .2s;
+}
+.btn-more:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+.btn-wl{
+  width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.07);
+  border:1px solid var(--border);display:flex;align-items:center;justify-content:center;
+  color:var(--muted);font-size:1.2rem;transition:all .25s;
+}
+.btn-wl:hover{background:rgba(255,255,255,.14);color:var(--accent);border-color:rgba(230,57,70,.4);transform:scale(1.1)}
+
+/* Hero right poster stack */
+.hero-posters{
+  position:absolute;right:3rem;bottom:4rem;z-index:3;
+  display:flex;gap:.8rem;align-items:flex-end;
+  animation:fadeInRight .9s .4s ease both;
+}
+.hposter{
+  border-radius:var(--r);overflow:hidden;border:2px solid rgba(255,255,255,.1);
+  cursor:pointer;transition:transform .3s;box-shadow:0 20px 50px rgba(0,0,0,.7);
+  flex-shrink:0;
+}
+.hposter:hover{transform:translateY(-8px) scale(1.04)}
+.hposter:nth-child(1){width:100px;height:150px;opacity:.6;transform:rotate(-4deg)}
+.hposter:nth-child(2){width:120px;height:175px;opacity:.8;transform:rotate(-2deg)}
+.hposter:nth-child(3){width:140px;height:200px;z-index:2}
+.hposter img{width:100%;height:100%}
+
+/* Hero stats */
+.hero-stats{
+  position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);
+  z-index:3;display:flex;gap:1.5rem;
+  animation:fadeIn 1s .8s ease both;
+}
+.stat-pill{
+  background:rgba(17,17,24,.85);border:1px solid var(--border2);
+  border-radius:var(--r);padding:.8rem 1.4rem;text-align:center;
+  backdrop-filter:blur(12px);transition:transform .2s,border-color .3s;
+}
+.stat-pill:hover{transform:translateY(-3px);border-color:rgba(230,57,70,.4)}
+.sn{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:1px;color:var(--text);line-height:1}
+.sn b{color:var(--accent)}
+.sl{font-size:.7rem;color:var(--muted);letter-spacing:.5px;margin-top:.1rem}
+
+/* Music bars animation (decorative) */
+.music-bars{display:flex;gap:3px;align-items:flex-end;height:24px}
+.bar{width:3px;background:var(--accent);border-radius:2px;animation:waveBar .8s ease infinite}
+.bar:nth-child(2){animation-delay:.1s;background:var(--accent2)}
+.bar:nth-child(3){animation-delay:.2s;background:var(--gold)}
+.bar:nth-child(4){animation-delay:.3s;background:var(--accent)}
+.bar:nth-child(5){animation-delay:.4s;background:var(--accent2)}
+
+/* ────────── PLATFORMS ────────── */
+.platforms{
+  padding:1.2rem 2.5rem;display:flex;align-items:center;gap:2rem;
+  overflow-x:auto;border-bottom:1px solid var(--border);
+  background:linear-gradient(90deg,var(--surface),var(--deep),var(--surface));
+  animation:fadeIn .8s ease forwards;
+}
+.plat-lbl{font-size:.68rem;color:var(--dim);letter-spacing:2px;text-transform:uppercase;white-space:nowrap;flex-shrink:0}
+.plat-logos{display:flex;gap:1rem;align-items:center;flex:1}
+.plat-chip{
+  display:flex;align-items:center;gap:.5rem;padding:.45rem 1.1rem;
+  border-radius:8px;border:1px solid var(--border);font-size:.78rem;font-weight:700;
+  white-space:nowrap;cursor:pointer;flex-shrink:0;transition:all .25s;
+  letter-spacing:.3px;
+}
+.plat-chip:hover{transform:translateY(-3px);border-color:var(--border2);box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.pdot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.pc-jio{color:#4d99ff;border-color:rgba(0,102,255,.2);background:rgba(0,102,255,.06)}
+.pc-jio .pdot{background:#0066ff}
+.pc-nf{color:#ff4d4d;border-color:rgba(229,9,20,.2);background:rgba(229,9,20,.06)}
+.pc-nf .pdot{background:#e50914}
+.pc-hs{color:#5aadff;border-color:rgba(31,128,224,.2);background:rgba(31,128,224,.06)}
+.pc-hs .pdot{background:#1f80e0}
+.pc-pv{color:#4dd1f5;border-color:rgba(0,168,224,.2);background:rgba(0,168,224,.06)}
+.pc-pv .pdot{background:#00a8e0}
+.pc-dp{color:#6b82e8;border-color:rgba(17,60,207,.2);background:rgba(17,60,207,.06)}
+.pc-dp .pdot{background:#113ccf}
+.pc-sl{color:#e8c84d;border-color:rgba(200,164,0,.2);background:rgba(200,164,0,.06)}
+.pc-sl .pdot{background:#c8a400}
+.pc-zee{color:#f47bb0;border-color:rgba(234,59,140,.2);background:rgba(234,59,140,.06)}
+.pc-zee .pdot{background:#ea3b8c}
+.pc-ap{color:#c0c0c0;border-color:rgba(200,200,200,.15);background:rgba(255,255,255,.04)}
+.pc-ap .pdot{background:#e8e8e8}
+.pc-vt{color:#b07aff;border-color:rgba(127,68,255,.2);background:rgba(127,68,255,.06)}
+.pc-vt .pdot{background:#7f44ff}
+.pc-mx{color:#ff8844;border-color:rgba(255,102,0,.2);background:rgba(255,102,0,.06)}
+.pc-mx .pdot{background:#ff6600}
+
+/* ────────── SECTION ────────── */
+.section{padding:2.5rem 2.5rem 1rem}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+.st{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:2px}
+.st em{font-family:'Playfair Display',serif;font-style:italic;color:var(--accent)}
+.ssub{font-size:.78rem;color:var(--muted);margin-left:.5rem;font-family:'Outfit',sans-serif;font-weight:400;letter-spacing:0}
+.sea{
+  color:var(--accent);font-size:.84rem;font-weight:600;letter-spacing:.5px;
+  display:flex;align-items:center;gap:.3rem;transition:gap .2s,opacity .2s;
+}
+.sea:hover{gap:.7rem;opacity:.8}
+.sec-divider{
+  height:2px;margin:1rem 2.5rem 2rem;
+  background:linear-gradient(90deg,var(--accent),var(--accent2),var(--gold),transparent);
+  border-radius:2px;animation:gradientShift 5s ease infinite;background-size:200% 200%;
+}
+
+/* ────────── CARD ROW ────────── */
+.cr{display:flex;gap:1rem;overflow-x:auto;padding-bottom:1rem;scroll-snap-type:x mandatory}
+.cr::-webkit-scrollbar{height:3px}
+
+/* ────────── MOVIE CARD ────────── */
+.mc{flex-shrink:0;width:175px;cursor:pointer;scroll-snap-align:start;transition:transform .3s}
+.mc:hover{transform:translateY(-8px)}
+.mthumb{
+  width:100%;aspect-ratio:2/3;border-radius:var(--r);overflow:hidden;
+  position:relative;margin-bottom:.7rem;border:1px solid var(--border);
+}
+.mthumb img{transition:transform .5s}
+.mc:hover .mthumb img{transform:scale(1.08)}
+.mthumb::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.9) 100%);
+  opacity:0;transition:opacity .3s;
+}
+.mc:hover .mthumb::after{opacity:1}
+.pb{
+  position:absolute;top:8px;right:8px;font-size:.6rem;font-weight:700;
+  padding:.2rem .5rem;border-radius:4px;letter-spacing:.5px;text-transform:uppercase;z-index:2;
+}
+.pb-nf{background:rgba(229,9,20,.9);color:#fff}
+.pb-pv{background:rgba(0,168,224,.85);color:#fff}
+.pb-hs{background:rgba(31,128,224,.85);color:#fff}
+.pb-jio{background:rgba(0,102,255,.9);color:#fff}
+.pb-sl{background:rgba(200,164,0,.85);color:#fff}
+.pb-zee{background:rgba(234,59,140,.85);color:#fff}
+.pb-dp{background:rgba(17,60,207,.85);color:#fff}
+.pb-ap{background:rgba(0,0,0,.85);color:#eee;border:1px solid rgba(255,255,255,.2)}
+.phover{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  opacity:0;z-index:3;transition:opacity .3s;
+}
+.mc:hover .phover{opacity:1}
+.pcircle{
+  width:54px;height:54px;border-radius:50%;background:rgba(230,57,70,.92);
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#fff;
+  box-shadow:0 0 0 8px rgba(230,57,70,.25),0 0 30px rgba(230,57,70,.6);
+  transition:transform .2s;
+}
+.mc:hover .pcircle{transform:scale(1.1)}
+.mname{font-size:.84rem;font-weight:500;color:var(--text);margin-bottom:.28rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mmeta{display:flex;align-items:center;gap:.45rem;font-size:.7rem;color:var(--muted)}
+.stars{color:var(--gold);font-size:.65rem}
+.mdot{color:var(--dim)}
+.new-badge{
+  position:absolute;top:8px;left:8px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;font-size:.58rem;font-weight:800;padding:.15rem .45rem;border-radius:4px;
+  letter-spacing:1px;text-transform:uppercase;z-index:2;
+}
+
+/* ────────── WIDE CARD ────────── */
+.wc{flex-shrink:0;width:295px;cursor:pointer;scroll-snap-align:start;transition:transform .3s}
+.wc:hover{transform:translateY(-6px)}
+.wthumb{
+  width:100%;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;
+  position:relative;margin-bottom:.7rem;border:1px solid var(--border);
+}
+.wthumb img{transition:transform .5s}
+.wc:hover .wthumb img{transform:scale(1.07)}
+.wthumb::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.85) 100%)}
+.wlabel{position:absolute;bottom:0;left:0;right:0;padding:.8rem .9rem;z-index:1}
+.wlabel h3{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:1.5px;margin-bottom:.2rem}
+.wlabel p{font-size:.7rem;color:rgba(255,255,255,.6)}
+.wname{font-size:.84rem;font-weight:500;margin-bottom:.25rem;color:var(--text)}
+.wmeta{font-size:.7rem;color:var(--muted);display:flex;gap:.5rem}
+
+/* ────────── CW CARD ────────── */
+.cwc{flex-shrink:0;width:275px;cursor:pointer;scroll-snap-align:start;transition:transform .3s}
+.cwc:hover{transform:translateY(-5px)}
+.cwthumb{
+  width:100%;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;
+  position:relative;margin-bottom:.7rem;border:1px solid var(--border);
+}
+.cwthumb img{transition:transform .5s}
+.cwc:hover .cwthumb img{transform:scale(1.05)}
+.cwbar{position:absolute;bottom:0;left:0;right:0;height:4px;background:rgba(255,255,255,.12)}
+.cwprog{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px;transition:width .5s}
+.cwtime{
+  position:absolute;bottom:8px;right:8px;font-size:.68rem;color:rgba(255,255,255,.85);
+  background:rgba(0,0,0,.75);padding:.18rem .5rem;border-radius:4px;
+}
+.cwtitle{font-size:.88rem;font-weight:600;margin-bottom:.2rem;color:var(--text)}
+.cwep{font-size:.73rem;color:var(--muted)}
+
+/* ────────── TOP-10 ────────── */
+.t10r{display:flex;gap:1.2rem;overflow-x:auto;padding-bottom:1rem}
+.t10c{flex-shrink:0;position:relative;cursor:pointer;transition:transform .3s}
+.t10c:hover{transform:translateY(-6px)}
+.t10n{
+  font-family:'Bebas Neue',sans-serif;font-size:6.5rem;line-height:1;
+  color:rgba(255,255,255,.05);position:absolute;bottom:22px;left:-14px;z-index:0;
+  -webkit-text-stroke:2px rgba(255,255,255,.1);letter-spacing:-4px;
+}
+.t10thumb{
+  width:138px;aspect-ratio:2/3;border-radius:var(--r);overflow:hidden;
+  position:relative;z-index:1;border:1px solid var(--border);margin-left:1.2rem;
+}
+.t10thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.t10c:hover .t10thumb img{transform:scale(1.07)}
+
+/* ────────── SPORTS ────────── */
+.sports-wrap{background:var(--surface);padding:2rem 0;margin:1rem 0}
+.sports-row{display:flex;gap:1rem;overflow-x:auto;padding:0 2.5rem 1rem}
+.sc{
+  flex-shrink:0;width:215px;border-radius:var(--rl);overflow:hidden;cursor:pointer;
+  border:1px solid var(--border);transition:transform .3s,border-color .3s;
+  animation:cardEntrance .5s ease both;
+}
+.sc:hover{transform:translateY(-6px) scale(1.02);border-color:var(--border2)}
+.sc:nth-child(1){animation-delay:.05s}
+.sc:nth-child(2){animation-delay:.1s}
+.sc:nth-child(3){animation-delay:.15s}
+.sc:nth-child(4){animation-delay:.2s}
+.sc:nth-child(5){animation-delay:.25s}
+.sc:nth-child(6){animation-delay:.3s}
+.sbg{height:145px;position:relative;overflow:hidden}
+.sbg img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.sc:hover .sbg img{transform:scale(1.08)}
+.sbg::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.sport-icon-overlay{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2;
+}
+.si-img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.2);box-shadow:0 4px 20px rgba(0,0,0,.6)}
+.sinfo{background:var(--card);padding:.8rem 1rem}
+.sname{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:1.5px;margin-bottom:.3rem}
+.slive{display:flex;align-items:center;gap:.4rem;font-size:.7rem;color:var(--muted)}
+.ldot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 1.5s infinite;flex-shrink:0}
+.lbadge{
+  background:rgba(230,57,70,.12);color:var(--accent);font-size:.63rem;font-weight:700;
+  letter-spacing:1px;padding:.15rem .5rem;border-radius:4px;border:1px solid rgba(230,57,70,.25);
+  animation:pulseglow 2s ease infinite;
+}
+
+/* ────────── LIVE CARDS ────────── */
+.live-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(315px,1fr));gap:1rem}
+.lmc{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--rl);
+  padding:1.2rem 1.4rem;cursor:pointer;transition:transform .25s,border-color .3s;
+  position:relative;overflow:hidden;animation:cardEntrance .5s ease both;
+}
+.lmc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.lmc.cc::before{background:linear-gradient(90deg,#22c55e,#16a34a)}
+.lmc.fc::before{background:linear-gradient(90deg,#3b82f6,#1d4ed8)}
+.lmc.tc::before{background:linear-gradient(90deg,#eab308,#ca8a04)}
+.lmc.f1c::before{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.lmc:hover{transform:translateY(-4px);border-color:var(--border2)}
+.lch{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.lsport{font-size:.7rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.ltag{
+  display:flex;align-items:center;gap:.3rem;background:rgba(230,57,70,.12);
+  border:1px solid rgba(230,57,70,.25);color:var(--accent);
+  font-size:.63rem;font-weight:700;padding:.2rem .6rem;border-radius:50px;letter-spacing:1px;
+  animation:pulseglow 2s infinite;
+}
+.teams{display:flex;align-items:center;gap:1rem;margin-bottom:.8rem}
+.team{flex:1;text-align:center}
+.tflag{
+  width:46px;height:46px;border-radius:50%;margin:0 auto .4rem;
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid var(--border);overflow:hidden;background:var(--surface);
+}
+.tflag img{width:100%;height:100%;object-fit:cover}
+.tname{font-size:.8rem;font-weight:600;color:var(--text)}
+.sc-center{text-align:center}
+.scm{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:2px;color:var(--text);line-height:1}
+.scd{font-size:.7rem;color:var(--muted);margin-top:.2rem}
+.mstatus{text-align:center;font-size:.72rem;color:var(--muted);padding-top:.8rem;border-top:1px solid var(--border)}
+
+/* ────────── ORIGINALS ────────── */
+.orig-wrap{
+  margin:0 2.5rem 2rem;border-radius:var(--rl);overflow:hidden;
+  background:#0a0010;border:1px solid rgba(255,255,255,.06);position:relative;
+}
+.orig-hero{position:relative;height:260px;overflow:hidden}
+.orig-hero img{width:100%;height:100%;object-fit:cover;opacity:.5;animation:heroZoom 10s ease-out infinite alternate}
+.orig-hero::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(10,0,16,.3) 0%,rgba(10,0,16,.95) 100%),
+    linear-gradient(90deg,rgba(10,0,16,.8) 0%,transparent 60%);
+}
+.orig-content{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;padding:2rem}
+.otag{
+  display:inline-flex;align-items:center;gap:.5rem;margin-bottom:.7rem;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;
+  font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  padding:.4rem 1rem;border-radius:50px;
+}
+.otitle{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:2px;margin-bottom:1.2rem}
+.orig-grid{display:flex;gap:.75rem;overflow-x:auto;padding:1.5rem;padding-top:0}
+.ogc{flex-shrink:0;width:125px;cursor:pointer;transition:transform .25s}
+.ogc:hover{transform:scale(1.07)}
+.ogthumb{width:100%;aspect-ratio:2/3;border-radius:10px;overflow:hidden;border:1px solid var(--border);margin-bottom:.4rem}
+.ogthumb img{width:100%;height:100%;object-fit:cover}
+.ogtitle{font-size:.73rem;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ────────── PREMIUM BANNER ────────── */
+.prembanner{
+  margin:1rem 2.5rem 2rem;border-radius:var(--rl);overflow:hidden;
+  position:relative;padding:3rem;display:flex;align-items:center;justify-content:space-between;
+  border:1px solid rgba(124,58,237,.25);
+}
+.prembanner-bg{position:absolute;inset:0;overflow:hidden}
+.prembanner-bg img{width:100%;height:100%;object-fit:cover;opacity:.15;filter:blur(2px)}
+.prembanner-bg::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(13,0,26,.97) 0%,rgba(20,0,38,.9) 50%,rgba(13,0,20,.95) 100%);
+}
+.prembanner::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 80% at 90% 50%,rgba(124,58,237,.35) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 60% at 5% 50%,rgba(230,57,70,.18) 0%,transparent 60%);
+}
+.premc{position:relative;z-index:1}
+.preml{font-size:.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem}
+.premt{font-family:'Bebas Neue',sans-serif;font-size:3rem;letter-spacing:2px;margin-bottom:.5rem}
+.prems{color:var(--muted);font-size:.88rem;max-width:400px;line-height:1.5}
+.prem-acts{display:flex;gap:1rem;margin-top:1.5rem;position:relative;z-index:1}
+.btn-gold{
+  display:inline-block;padding:.8rem 2rem;
+  background:linear-gradient(135deg,var(--gold),#e08000);color:#000;
+  border-radius:50px;font-size:.9rem;font-weight:700;
+  transition:transform .2s,box-shadow .2s;
+}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(244,164,35,.45)}
+.prem-price{position:relative;z-index:1;text-align:right}
+.ptag{font-family:'Bebas Neue',sans-serif;font-size:3.8rem;letter-spacing:1px;color:var(--gold);line-height:1}
+.psub{font-size:.78rem;color:var(--muted);margin-top:.2rem}
+.pold{font-size:.82rem;color:var(--dim);text-decoration:line-through;margin-top:.2rem}
+.poffer{font-size:.73rem;color:var(--teal);font-weight:600;margin-top:.3rem}
+
+/* ────────── LANG ────────── */
+.langrow{display:flex;gap:.6rem;overflow-x:auto;padding:0 2.5rem .5rem}
+.lp{
+  flex-shrink:0;display:flex;align-items:center;gap:.6rem;
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:.65rem 1rem;cursor:pointer;transition:all .25s;
+}
+.lp:hover{border-color:var(--border2);transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.lflag{width:34px;height:34px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid var(--border)}
+.lflag img{width:100%;height:100%;object-fit:cover}
+.lname{font-size:.82rem;font-weight:600;color:var(--text)}
+.lcnt{font-size:.68rem;color:var(--muted)}
+
+/* ────────── FOOTER ────────── */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:3rem 2.5rem;margin-top:2rem}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
+.flogo{
+  font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:3px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:.8rem;
+}
+.fdesc{font-size:.8rem;color:var(--muted);line-height:1.7;max-width:240px;margin-bottom:1.2rem}
+.socials{display:flex;gap:.7rem}
+.sbtn{
+  width:36px;height:36px;border-radius:8px;background:var(--card);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:1rem;
+  transition:all .25s;
+}
+.sbtn:hover{background:var(--hover);color:var(--text);transform:translateY(-2px)}
+.fcol h4{font-size:.78rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text);margin-bottom:1rem}
+.fcol ul{list-style:none}
+.fcol ul li{margin-bottom:.55rem}
+.fcol ul a{color:var(--muted);font-size:.82rem;transition:color .2s}
+.fcol ul a:hover{color:var(--text)}
+.fbot{border-top:1px solid var(--border);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.fcopy{font-size:.76rem;color:var(--dim)}
+.fbadges{display:flex;gap:.7rem}
+.abadge{
+  display:flex;align-items:center;gap:.5rem;background:var(--card);border:1px solid var(--border);
+  border-radius:8px;padding:.4rem .8rem;font-size:.72rem;color:var(--muted);transition:all .25s;
+}
+.abadge:hover{background:var(--hover);transform:translateY(-2px)}
+
+/* ────────── CATEGORIES ────────── */
+.cats{display:flex;gap:.55rem;overflow-x:auto;padding:0 2.5rem;margin-bottom:.5rem}
+.catbtn{
+  flex-shrink:0;padding:.48rem 1.1rem;border-radius:50px;background:var(--surface);
+  border:1px solid var(--border);color:var(--muted);font-size:.81rem;font-weight:500;
+  cursor:pointer;transition:all .25s;font-family:'Outfit',sans-serif;
+}
+.catbtn:hover{background:var(--hover);color:var(--text);border-color:var(--border2)}
+.catbtn.a{background:var(--accent);color:#fff;border-color:var(--accent)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Vo-do<sup>+</sup></div>
+  <ul class="nav-links">
+    <li><a href="#" class="active">Home</a></li>
+    <li><a href="#">Movies</a></li>
+    <li><a href="#">TV Shows</a></li>
+    <li><a href="#">Sports</a></li>
+    <li><a href="#">Originals</a></li>
+    <li><a href="#">News</a></li>
+    <li><a href="#">Kids</a></li>
+    <li><a href="#">Live TV</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="search-wrap">
+      <i class="ti ti-search search-icon"></i>
+      <input type="text" placeholder="Search titles, sports…">
+    </div>
+    <a href="#" class="btn-sub">Subscribe</a>
+    <div class="avatar">
+      <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&q=80" alt="user">
+    </div>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-label">Live Now</div>
+  <div class="ticker-track">
+    <div class="ticker-item"><span class="ticker-dot"></span>IND vs ENG <span>287/6 (48.2)</span> — Live ODI</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Man City vs Arsenal <span>2-1</span> — 72' EPL</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Formula 1 Monaco GP <span>Verstappen leads</span> — Lap 52/78</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Pushpa 3 <span>Now Streaming</span> — Prime Video</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Lakers vs Warriors <span>89-94</span> — Q3 NBA Playoffs</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Squid Game S3 <span>All Episodes</span> — Netflix</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Pro Kabaddi S11 <span>Patna vs UP Yoddhas</span> — Live</div>
+    <!-- duplicate for seamless loop -->
+    <div class="ticker-item"><span class="ticker-dot"></span>IND vs ENG <span>287/6 (48.2)</span> — Live ODI</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Man City vs Arsenal <span>2-1</span> — 72' EPL</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Formula 1 Monaco GP <span>Verstappen leads</span> — Lap 52/78</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Pushpa 3 <span>Now Streaming</span> — Prime Video</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Lakers vs Warriors <span>89-94</span> — Q3 NBA Playoffs</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Squid Game S3 <span>All Episodes</span> — Netflix</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Pro Kabaddi S11 <span>Patna vs UP Yoddhas</span> — Live</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-media">
+    <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1600&q=85" alt="Featured Movie">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-particles">
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="hero-badge-dot"></span>New Release · 2025</div>
+    <h1 class="hero-title">Shadow<br><em>Protocol</em></h1>
+    <div class="hero-meta">
+      <div class="hero-rating"><i class="ti ti-star-filled"></i> 8.9 <span style="color:var(--dim)">/10</span></div>
+      <div class="hero-genre">
+        <span class="gtag">Action</span><span class="gtag">Thriller</span><span class="gtag">Sci-Fi</span>
+      </div>
+      <span style="color:var(--dim);font-size:.78rem">2025 · 2h 28m</span>
+    </div>
+    <p class="hero-desc">In a world where memory can be hacked, a rogue intelligence agent must uncover the truth before her own past is erased — forever.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-play">
+        <div class="play-ico"><i class="ti ti-player-play-filled"></i></div>
+        Watch Now
+      </a>
+      <a href="#" class="btn-more"><i class="ti ti-info-circle"></i> More Info</a>
+      <a href="#" class="btn-wl" title="Add to Watchlist"><i class="ti ti-bookmark"></i></a>
+      <div class="music-bars"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+    </div>
+  </div>
+  <!-- Right poster stack -->
+  <div class="hero-posters">
+    <div class="hposter"><img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=300&q=80" alt=""></div>
+    <div class="hposter"><img src="https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=300&q=80" alt=""></div>
+    <div class="hposter"><img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=300&q=80" alt=""></div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-pill"><div class="sn">50<b>K+</b></div><div class="sl">Titles</div></div>
+    <div class="stat-pill"><div class="sn">12<b>+</b></div><div class="sl">Platforms</div></div>
+    <div class="stat-pill"><div class="sn">4<b>K</b></div><div class="sl">Ultra HD</div></div>
+    <div class="stat-pill"><div class="sn">15<b>+</b></div><div class="sl">Languages</div></div>
+  </div>
+</section>
+
+<!-- PLATFORMS -->
+<div class="platforms">
+  <span class="plat-lbl">Streaming from</span>
+  <div class="plat-logos">
+    <div class="plat-chip pc-jio"><span class="pdot"></span>JioCinema</div>
+    <div class="plat-chip pc-nf"><span class="pdot"></span>Netflix</div>
+    <div class="plat-chip pc-hs"><span class="pdot"></span>Hotstar</div>
+    <div class="plat-chip pc-pv"><span class="pdot"></span>Prime Video</div>
+    <div class="plat-chip pc-dp"><span class="pdot"></span>Disney+</div>
+    <div class="plat-chip pc-sl"><span class="pdot"></span>Sony LIV</div>
+    <div class="plat-chip pc-zee"><span class="pdot"></span>ZEE5</div>
+    <div class="plat-chip pc-ap"><span class="pdot"></span>Apple TV+</div>
+    <div class="plat-chip pc-vt"><span class="pdot"></span>Voot</div>
+    <div class="plat-chip pc-mx"><span class="pdot"></span>MX Player</div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div style="height:2rem"></div>
+<div class="cats">
+  <div class="catbtn a">All</div>
+  <div class="catbtn">Trending</div><div class="catbtn">Action</div>
+  <div class="catbtn">Drama</div><div class="catbtn">Comedy</div>
+  <div class="catbtn">Romance</div><div class="catbtn">Horror</div>
+  <div class="catbtn">Thriller</div><div class="catbtn">Sci-Fi</div>
+  <div class="catbtn">Documentary</div><div class="catbtn">Animation</div>
+  <div class="catbtn">Malayalam</div><div class="catbtn">Tamil</div>
+  <div class="catbtn">Telugu</div><div class="catbtn">Hindi</div>
+</div>
+<div style="height:1.5rem"></div>
+
+<!-- CONTINUE WATCHING -->
+<section class="section">
+  <div class="sh">
+    <div><span class="st">Continue <em>Watching</em></span><span class="ssub">Pick up where you left off</span></div>
+    <a href="#" class="sea">See All <i class="ti ti-arrow-right"></i></a>
+  </div>
+  <div class="cr">
+
+    <div class="cwc">
+      <div class="cwthumb">
+        <img src="https://images.unsplash.com/photo-1574267432553-4b4628081c31?w=600&q=80" alt="Mirzapur">
+        <span class="pb pb-pv">Prime</span>
+        <div class="cwbar"><div class="cwprog" style="width:72%"></div></div>
+        <div class="cwtime">32 min left</div>
+      </div>
+      <div class="cwtitle">Mirzapur S3</div>
+      <div class="cwep">S3 E6 · 72% watched</div>
+    </div>
+
+    <div class="cwc">
+      <div class="cwthumb">
+        <img src="https://images.unsplash.com/photo-1627873649417-c67f701f1949?w=600&q=80" alt="Squid Game">
+        <span class="pb pb-nf">Netflix</span>
+        <div class="cwbar"><div class="cwprog" style="width:45%"></div></div>
+        <div class="cwtime">48 min left</div>
+      </div>
+      <div class="cwtitle">Squid Game S3</div>
+      <div class="cwep">S3 E3 · 45% watched</div>
+    </div>
+
+    <div class="cwc">
+      <div class="cwthumb">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600&q=80" alt="Panchayat">
+        <span class="pb pb-pv">Prime</span>
+        <div class="cwbar"><div class="cwprog" style="width:90%"></div></div>
+        <div class="cwtime">8 min left</div>
+      </div>
+      <div class="cwtitle">Panchayat S4</div>
+      <div class="cwep">S4 E8 · 90% watched</div>
+    </div>
+
+    <div class="cwc">
+      <div class="cwthumb">
+        <img src="https://images.unsplash.com/photo-1518893883800-45cd0954574b?w=600&q=80" alt="Stranger Things">
+        <span class="pb pb-nf">Netflix</span>
+        <div class="cwbar"><div class="cwprog" style="width:30%"></div></div>
+        <div class="cwtime">1h 12m left</div>
+      </div>
+      <div class="cwtitle">Stranger Things S5</div>
+      <div class="cwep">S5 E2 · 30% watched</div>
+    </div>
+
+    <div class="cwc">
+      <div class="cwthumb">
+        <img src="https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?w=600&q=80" alt="Kalki">
+        <span class="pb pb-nf">Netflix</span>
+        <div class="cwbar"><div class="cwprog" style="width:60%"></div></div>
+        <div class="cwtime">58 min left</div>
+      </div>
+      <div class="cwtitle">Kalki 2898 AD</div>
+      <div class="cwep">60% watched</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TRENDING -->
+<section class="section">
+  <div class="sh">
+    <div><span class="st">Trending <em>Now</em></span><span class="ssub">Most watched this week</span></div>
+    <a href="#" class="sea">See All <i class="ti ti-arrow-right"></i></a>
+  </div>
+  <div class="cr">
+
+    <div class="mc"><div class="mthumb"><img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&q=80" alt="Shadow Protocol"><span class="pb pb-nf">Netflix</span><div class="new-badge">New</div><div class="phover"><div class="pcircle"><i class="ti ti-player-play-filled"></i></div></div></div><div class="mname">Shadow Protocol</div><div class="mmeta"><span class="stars">★★★★★</span><span class="mdot">·</span>8.9<span class="mdot">·</span>2025</div></div>
+
+    <div class="mc"><div class="mthumb"><img src="https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?w=400&q=80" alt="Kalki 2898 AD"><span class="pb pb-nf">Netflix</span><div class="phover"><div class="pcircle"><i class="ti ti-player-play-filled"></i></div></div></div><div class="mname">Kalki 2898 AD</div><div class="mmeta"><span class="stars">★★★★★</span><span class="mdot">·</span>8.7</div></div>
+
+    <div class="mc"><div class="mthumb"><img src="https://images.unsplash.com/photo-1618914240059-1081fffe7e56?w=400&q=80" alt="Animal Park"><span class="pb pb-pv">Prime</span><div class="phover"><div class="pcircle"><i class="ti ti-player-play-filled"></i></div></div></div><div class="mname">Animal Park</div><div class="mmeta"><span class="stars">★★★★☆</span><span class="mdot">·</span>7.9</div></div>
+
+    <div class="mc"><div class="mthumb"><img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=400&q=80" alt="Devara Part 2"><span class="pb pb-nf">Netflix</span><div class="phover"><div class="pcircle"><i class="ti ti-player-play-filled"></i></div></div></div><div class="mname">Devara Part 2</div><div class="mmeta"><span class="stars">★★★★★</span><span class="mdot">·</span>8.5</div></div>
+
+    <div class="mc"><div class="mthumb"><img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=400&q=80" alt="Night Agent S3"><span class="pb pb-nf">Netflix</span><div class="phover"><div class="pcircle"><i class="ti ti-player-play-filled"></i></div></div></div><div class="mname">Night Agent S3</div><div class="mmeta"><span class="stars">★★★★☆</span><span class="mdot">·</span>8.1</div></div>
+
+    <div class="mc"><div class="mthumb"><img src="https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=400&q=80" alt="Pushpa 3"><span class="pb pb-pv">Prime</span><div class="new-badge">New</div><div class="phover"><div class="pcircle"><i class="ti ti-player-play-filled"></i></div></div></div><div class="mname">Pushpa 3</div><div class="mmeta"><span class="stars">★★★★★</span><span class="mdot">·</span>9.1</div></div>
+
+    <div class="mc"><div class="mthumb"><img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=400&q=80" alt="RRR 2"><span class="pb pb-nf">Netflix</span><div class="phover"><div class="pcircle"><i class="ti ti-player-play-filled"></i></div></div></div><div class="mname">RRR 2</div><div class="mmeta"><span class="stars">★★★★★</span><span class="mdot">·</span>9.2</div></div>
+
+    <div class="mc"><div class="mthumb"><img src="https://images.unsplash.com/photo-1631899225375-cb6abaa25c2f?w=400&q=80" alt="Jawan 2"><span class="pb pb-nf">Netflix</span><div class="phover"><div class="pcircle"><i class="ti ti-player-play-filled"></i></div></div></div><div class="mname">Jawan 2</div><div class="mmeta"><span class="stars">★★★★★</span><span class="mdot">·</span>8.9</div></div>
+
+    <div class="mc"><div class="mthumb"><img src="https://images.unsplash.com/photo-1531259683007-016a7b628fc3?w=400&q=80" alt="Brahmastra 2"><span class="pb pb-hs">Hotstar</span><div class="phover"><div class="pcircle"><i class="ti ti-player-play-filled"></i></div></div></div><div class="mname">Brahmastra 2</div><div class="mmeta"><span class="stars">★★★★☆</span><span class="mdot">·</span>7.9</div></div>
+
+  </div>
+</section>
+
+<div class="sec-divider"></div>
+
+<!-- SPORTS SECTION -->
+<div class="sports-wrap">
+  <div class="section" style="padding-bottom:.5rem">
+    <div class="sh">
+      <div><span class="st">Live <em>Sports</em></span><span class="ssub">Watch live &amp; upcoming matches</span></div>
+      <a href="#" class="sea">All Sports <i class="ti ti-arrow-right"></i></a>
+    </div>
+  </div>
+  <div class="sports-row">
+
+    <div class="sc">
+      <div class="sbg">
+        <img src="https://images.unsplash.com/photo-1540747913346-19212a4cf528?w=400&q=80" alt="Cricket">
+        <div class="sport-icon-overlay">
+          <img class="si-img" src="https://images.unsplash.com/photo-1540747913346-19212a4cf528?w=120&q=80" alt="Cricket icon">
+        </div>
+      </div>
+      <div class="sinfo">
+        <div class="sname">Cricket</div>
+        <div class="slive"><span class="ldot"></span><span class="lbadge">Live</span>IND vs ENG · ODI</div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sbg">
+        <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=400&q=80" alt="Football">
+        <div class="sport-icon-overlay">
+          <img class="si-img" src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=120&q=80" alt="Football">
+        </div>
+      </div>
+      <div class="sinfo">
+        <div class="sname">Football</div>
+        <div class="slive"><span class="ldot"></span><span class="lbadge">Live</span>Man City vs Arsenal</div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sbg">
+        <img src="https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?w=400&q=80" alt="Tennis">
+        <div class="sport-icon-overlay">
+          <img class="si-img" src="https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?w=120&q=80" alt="Tennis">
+        </div>
+      </div>
+      <div class="sinfo">
+        <div class="sname">Tennis</div>
+        <div class="slive"><span style="font-size:.7rem;color:var(--muted)">Upcoming · Wimbledon</span></div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sbg">
+        <img src="https://images.unsplash.com/photo-1568667256549-094345857637?w=400&q=80" alt="Basketball">
+        <div class="sport-icon-overlay">
+          <img class="si-img" src="https://images.unsplash.com/photo-1568667256549-094345857637?w=120&q=80" alt="Basketball">
+        </div>
+      </div>
+      <div class="sinfo">
+        <div class="sname">NBA</div>
+        <div class="slive"><span class="ldot"></span><span class="lbadge">Live</span>Lakers vs Warriors</div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sbg">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Formula 1">
+        <div class="sport-icon-overlay">
+          <img class="si-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=120&q=80" alt="F1">
+        </div>
+      </div>
+      <div class="sinfo">
+        <div class="sname">Formula 1</div>
+        <div class="slive"><span class="ldot"></span><span class="lbadge">Live</span>Monaco GP · Lap 52</div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sbg">
+        <img src="https://images.unsplash.com/photo-1544919982-b61976f0ba43?w=400&q=80" alt="Badminton">
+        <div class="sport-icon-overlay">
+          <img class="si-img" src="https://images.unsplash.com/photo-1544919982-b61976f0ba43?w=120&q=80" alt="Badminton">
+        </div>
+      </div>
+      <div class="sinfo">
+        <div class="sname">Badminton</div>
+        <div class="slive"><span style="font-size:.7rem;color:var(--muted)">Tomorrow · BWF Super 750</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- LIVE MATCHES -->
+<section class="section">
+  <div class="sh" style="margin-bottom:1.5rem">
+    <div><span class="st"><em>Live</em> Matches</span><span class="ssub">Real-time scores</span></div>
+    <a href="#" class="sea">All Matches <i class="ti ti-arrow-right"></i></a>
+  </div>
+  <div class="live-grid">
+
+    <div class="lmc cc">
+      <div class="lch"><span class="lsport">🏏 Cricket · ODI</span><span class="ltag"><span class="ldot"></span>LIVE</span></div>
+      <div class="teams">
+        <div class="team">
+          <div class="tflag"><img src="https://flagcdn.com/w80/in.png" alt="India"></div>
+          <div class="tname">India</div>
+        </div>
+        <div class="sc-center">
+          <div class="scm">287/6</div>
+          <div class="scd">vs</div>
+          <div class="scm">140/3</div>
+        </div>
+        <div class="team">
+          <div class="tflag"><img src="https://flagcdn.com/w80/gb-eng.png" alt="England"></div>
+          <div class="tname">England</div>
+        </div>
+      </div>
+      <div class="mstatus">Overs: 48.2 / 50 · India needs 148 in 17 overs</div>
+    </div>
+
+    <div class="lmc fc">
+      <div class="lch"><span class="lsport">⚽ EPL · Matchday 32</span><span class="ltag"><span class="ldot"></span>LIVE</span></div>
+      <div class="teams">
+        <div class="team">
+          <div class="tflag"><img src="https://images.unsplash.com/photo-1610201429561-ff5e63394bc9?w=80&q=80" alt="Man City"></div>
+          <div class="tname">Man City</div>
+        </div>
+        <div class="sc-center">
+          <div class="scm">2 : 1</div>
+          <div class="scd">72'</div>
+        </div>
+        <div class="team">
+          <div class="tflag"><img src="https://images.unsplash.com/photo-1626248801379-51a0748a5f96?w=80&q=80" alt="Arsenal"></div>
+          <div class="tname">Arsenal</div>
+        </div>
+      </div>
+      <div class="mstatus">Etihad Stadium · Haaland 34', De Bruyne 68' — Saka 41'</div>
+    </div>
+
+    <div class="lmc f1c">
+      <div class="lch"><span class="lsport">🏎️ Formula 1 · Monaco GP</span><span class="ltag"><span class="ldot"></span>LIVE</span></div>
+      <div class="teams">
+        <div class="team">
+          <div class="tflag"><img src="https://flagcdn.com/w80/nl.png" alt="Netherlands"></div>
+          <div class="tname">Verstappen</div>
+        </div>
+        <div class="sc-center">
+          <div class="scm" style="font-size:1.4rem">LAP 52/78</div>
+          <div class="scd">+3.2s gap</div>
+        </div>
+        <div class="team">
+          <div class="tflag"><img src="https://flagcdn.com/w80/mc.png" alt="Monaco"></div>
+          <div class="tname">Leclerc</div>
+        </div>
+      </div>
+      <div class="mstatus">Verstappen leads · DRS Train forming behind Alonso</div>
+    </div>
+
+    <div class="lmc tc">
+      <div class="lch"><span class="lsport">🏀 NBA · Western Finals</span><span class="ltag"><span class="ldot"></span>LIVE</span></div>
+      <div class="teams">
+        <div class="team">
+          <div class="tflag"><img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=80&q=80" alt="Lakers"></div>
+          <div class="tname">Lakers</div>
+        </div>
+        <div class="sc-center">
+          <div class="scm">89:94</div>
+          <div class="scd">Q3 · 4:22</div>
+        </div>
+        <div class="team">
+          <div class="tflag"><img src="https://images.unsplash.com/photo-1504450758481-7338eba7524a?w=80&q=80" alt="Warriors"></div>
+          <div class="tname">Warriors</div>
+        </div>
+      </div>
+      <div class="mstatus">LeBron: 28pts 9ast · Curry: 31pts 6reb</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TOP 10 -->
+<section class="section">
+  <div class="sh">
+    <div><span class="st">Top 10 <em>in India</em></span><span class="ssub">Updated daily</span></div>
+    <a href="#" class="sea">See All <i class="ti ti-arrow-right"></i></a>
+  </div>
+  <div class="t10r">
+    <div class="t10c"><div class="t10n">1</div><div class="t10thumb"><img src="https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=300&q=80" alt="1"></div></div>
+    <div class="t10c"><div class="t10n">2</div><div class="t10thumb"><img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=300&q=80" alt="2"></div></div>
+    <div class="t10c"><div class="t10n">3</div><div class="t10thumb"><img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=300&q=80" alt="3"></div></div>
+    <div class="t10c"><div class="t10n">4</div><div class="t10thumb"><img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=300&q=80" alt="4"></div></div>
+    <div class="t10c"><div class="t10n">5</div><div class="t10thumb"><img src="https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?w=300&q=80" alt="5"></div></div>
+    <div class="t10c"><div class="t10n">6</div><div class="t10thumb"><img src="https://images.unsplash.com/photo-1531259683007-016a7b628fc3?w=300&q=80" alt="6"></div></div>
+    <div class="t10c"><div class="t10n">7</div><div class="t10thumb"><img src="https://images.unsplash.com/photo-1618914240059-1081fffe7e56?w=300&q=80" alt="7"></div></div>
+    <div class="t10c"><div class="t10n">8</div><div class="t10thumb"><img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=300&q=80" alt="8"></div></div>
+    <div class="t10c"><div class="t10n">9</div><div class="t10thumb"><img src="https://images.unsplash.com/photo-1631899225375-cb6abaa25c2f?w=300&q=80" alt="9"></div></div>
+    <div class="t10c"><div class="t10n">10</div><div class="t10thumb"><img src="https://images.unsplash.com/photo-1574267432553-4b4628081c31?w=300&q=80" alt="10"></div></div>
+  </div>
+</section>
+
+<!-- VO-DO ORIGINALS -->
+<div class="orig-wrap">
+  <div class="orig-hero">
+    <img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=1400&q=85" alt="Vo-do Originals">
+    <div class="orig-content">
+      <div>
+        <span class="otag"><i class="ti ti-crown"></i> Vo-do Originals</span>
+        <div class="otitle">Exclusive Only on <em style="font-family:'Playfair Display',serif;font-style:italic;background:linear-gradient(135deg,#e63946,#ff6b35);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Vo-do</em></div>
+      </div>
+    </div>
+  </div>
+  <div class="orig-grid">
+    <div class="ogc"><div class="ogthumb"><img src="https://images.unsplash.com/photo-1626248801379-51a0748a5f96?w=250&q=80" alt="Monsoon Diaries"></div><div class="ogtitle">Monsoon Diaries</div></div>
+    <div class="ogc"><div class="ogthumb"><img src="https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=250&q=80" alt="Zero Hour"></div><div class="ogtitle">Zero Hour</div></div>
+    <div class="ogc"><div class="ogthumb"><img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=250&q=80" alt="The Last Post"></div><div class="ogtitle">The Last Post</div></div>
+    <div class="ogc"><div class="ogthumb"><img src="https://images.unsplash.com/photo-1574267432553-4b4628081c31?w=250&q=80" alt="Dhaka Files"></div><div class="ogtitle">Dhaka Files</div></div>
+    <div class="ogc"><div class="ogthumb"><img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=250&q=80" alt="Neon City"></div><div class="ogtitle">Neon City</div></div>
+    <div class="ogc"><div class="ogthumb"><img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=250&q=80" alt="Red River"></div><div class="ogtitle">Red River</div></div>
+    <div class="ogc"><div class="ogthumb"><img src="https://images.unsplash.com/photo-1531259683007-016a7b628fc3?w=250&q=80" alt="Dark Waters"></div><div class="ogtitle">Dark Waters</div></div>
+    <div class="ogc"><div class="ogthumb"><img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=250&q=80" alt="Jungle Code"></div><div class="ogtitle">Jungle Code</div></div>
+  </div>
+</div>
+
+<div class="sec-divider"></div>
+
+<!-- NEW RELEASES (Wide) -->
+<section class="section">
+  <div class="sh">
+    <div><span class="st">New <em>Releases</em></span><span class="ssub">Fresh this week</span></div>
+    <a href="#" class="sea">See All <i class="ti ti-arrow-right"></i></a>
+  </div>
+  <div class="cr">
+
+    <div class="wc"><div class="wthumb"><img src="https://images.unsplash.com/photo-1574267432553-4b4628081c31?w=600&q=80" alt="Kerala Story 2"><div class="wlabel"><h3>The Kerala Story 2</h3><p>Drama · 2025</p></div><span class="pb pb-pv" style="top:8px;right:8px">Prime</span></div><div class="wname">The Kerala Story 2</div><div class="wmeta"><span>Drama</span><span>·</span><span>★ 8.2</span><span>·</span><span>2025</span></div></div>
+
+    <div class="wc"><div class="wthumb"><img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=600&q=80" alt="Avengers"><div class="wlabel"><h3>Avengers: Secret Wars</h3><p>Action · 2025</p></div><span class="pb pb-dp" style="top:8px;right:8px">Disney+</span></div><div class="wname">Avengers: Secret Wars</div><div class="wmeta"><span>Action</span><span>·</span><span>★ 9.0</span><span>·</span><span>2025</span></div></div>
+
+    <div class="wc"><div class="wthumb"><img src="https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?w=600&q=80" alt="Vikram Universe 2"><div class="wlabel"><h3>Vikram Universe 2</h3><p>Action · Tamil</p></div><span class="pb pb-nf" style="top:8px;right:8px">Netflix</span></div><div class="wname">Vikram Universe 2</div><div class="wmeta"><span>Action</span><span>·</span><span>★ 8.8</span><span>·</span><span>2025</span></div></div>
+
+    <div class="wc"><div class="wthumb"><img src="https://images.unsplash.com/photo-1527549993586-dff825b37782?w=600&q=80" alt="Brahmastra 2"><div class="wlabel"><h3>Brahmastra 2</h3><p>Fantasy · Hindi</p></div><span class="pb pb-hs" style="top:8px;right:8px">Hotstar</span></div><div class="wname">Brahmastra 2</div><div class="wmeta"><span>Fantasy</span><span>·</span><span>★ 7.9</span><span>·</span><span>2025</span></div></div>
+
+    <div class="wc"><div class="wthumb"><img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=600&q=80" alt="RRR 2"><div class="wlabel"><h3>RRR 2</h3><p>Action · Telugu</p></div><span class="pb pb-nf" style="top:8px;right:8px">Netflix</span></div><div class="wname">RRR 2</div><div class="wmeta"><span>Action</span><span>·</span><span>★ 9.2</span><span>·</span><span>2025</span></div></div>
+
+  </div>
+</section>
+
+<!-- BROWSE BY LANGUAGE -->
+<section class="section">
+  <div class="sh"><div><span class="st">Browse by <em>Language</em></span></div></div>
+  <div class="langrow">
+    <a href="#" class="lp"><div class="lflag"><img src="https://flagcdn.com/w80/in.png" alt="India"></div><div><div class="lname">Hindi</div><div class="lcnt">12,400+ titles</div></div></a>
+    <a href="#" class="lp"><div class="lflag"><img src="https://flagcdn.com/w80/in.png" alt="India"></div><div><div class="lname">Malayalam</div><div class="lcnt">4,800+ titles</div></div></a>
+    <a href="#" class="lp"><div class="lflag"><img src="https://flagcdn.com/w80/in.png" alt="India"></div><div><div class="lname">Tamil</div><div class="lcnt">6,200+ titles</div></div></a>
+    <a href="#" class="lp"><div class="lflag"><img src="https://flagcdn.com/w80/in.png" alt="India"></div><div><div class="lname">Telugu</div><div class="lcnt">5,900+ titles</div></div></a>
+    <a href="#" class="lp"><div class="lflag"><img src="https://flagcdn.com/w80/in.png" alt="India"></div><div><div class="lname">Kannada</div><div class="lcnt">3,100+ titles</div></div></a>
+    <a href="#" class="lp"><div class="lflag"><img src="https://flagcdn.com/w80/in.png" alt="India"></div><div><div class="lname">Bengali</div><div class="lcnt">4,500+ titles</div></div></a>
+    <a href="#" class="lp"><div class="lflag"><img src="https://flagcdn.com/w80/gb.png" alt="UK"></div><div><div class="lname">English</div><div class="lcnt">18,000+ titles</div></div></a>
+    <a href="#" class="lp"><div class="lflag"><img src="https://flagcdn.com/w80/jp.png" alt="Japan"></div><div><div class="lname">Japanese</div><div class="lcnt">2,200+ titles</div></div></a>
+    <a href="#" class="lp"><div class="lflag"><img src="https://flagcdn.com/w80/kr.png" alt="Korea"></div><div><div class="lname">Korean</div><div class="lcnt">3,800+ titles</div></div></a>
+  </div>
+</section>
+
+<!-- PREMIUM BANNER -->
+<div class="prembanner">
+  <div class="prembanner-bg"><img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=1200&q=80" alt="Premium"></div>
+  <div class="premc">
+    <div class="preml">✦ Upgrade Your Experience ✦</div>
+    <div class="premt">Vo-do <em style="font-family:'Playfair Display',serif;font-style:italic;background:linear-gradient(135deg,#f4a423,#e08000);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Ultra</em></div>
+    <div class="prems">4K Ultra HD · Dolby Atmos · 5 Screens · Download Offline · All OTT Platforms in One Plan</div>
+    <div class="prem-acts">
+      <a href="#" class="btn-gold">Get Ultra Plan</a>
+      <a href="#" class="btn-more">Compare Plans</a>
+    </div>
+  </div>
+  <div class="prem-price">
+    <div class="ptag">₹499</div>
+    <div class="psub">per month</div>
+    <div class="pold">₹999/mo</div>
+    <div class="poffer">50% OFF · Limited Time</div>
+  </div>
+</div>
+
+<!-- WEB SERIES -->
+<section class="section">
+  <div class="sh">
+    <div><span class="st">Popular <em>Web Series</em></span><span class="ssub">Binge-worthy picks</span></div>
+    <a href="#" class="sea">See All <i class="ti ti-arrow-right"></i></a>
+  </div>
+  <div class="cr">
+    <div class="mc"><div class="mthumb"><img src="https://images.unsplash.com/photo-1574267432553-4b4628081c31?w=400&q=80" alt="Mirzapur S3"><span class="pb pb-pv">Prime</span><div class="new-badge">S3</div><div class="phover"><div class="pcircle"><i class="ti ti-player-play-filled"></i></div></div></div><div class="mname">Mirzapur S3</div><div class="mmeta"><span class="stars">★★★★★</span><span class="mdot">·</span>9.0</div></div>
+
+    <div class="mc"><div class="mthumb"><img src="https://images.unsplash.com/photo-1627873649417-c67f701f1949?w=400&q=80" alt="Squid Game 3"><span class="pb pb-nf">Netflix</span><div class="new-badge">S3</div><div class="phover"><div class="pcircle"><i class="ti ti-player-play-filled"></i></div></div></div><div class="mname">Squid Game S3</div><div class="mmeta"><span class="stars">★★★★★</span><span class="mdot">·</span>9.3</div></div>
+
+    <div class="mc"><div class="mthumb"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&q=80" alt="Panchayat S4"><span class="pb pb-pv">Prime</span><div class="phover"><div class="pcircle"><i class="ti ti-player-play-filled"></i></div></div></div><div class="mname">Panchayat S4</div><div class="mmeta"><span class="stars">★★★★★</span><span class="mdot">·</span>9.5</div></div>
+
+    <div class="mc"><div class="mthumb"><img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=400&q=80" alt="The Family Man S3"><span class="pb pb-pv">Prime</span><div class="phover"><div class="pcircle"><i class="ti ti-player-play-filled"></i></div></div></div><div class="mname">Family Man S3</div><div class="mmeta"><span class="stars">★★★★★</span><span class="mdot">·</span>9.2</div></div>
+
+    <div class="mc"><div class="mthumb"><img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=400&q=80"
